@@ -1,4 +1,6 @@
 # Regional Replenishment & Shortage-Risk Cockpit
+ [![Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-brightgreen)](https://6g2msuwhvpzmwcpmdedvef.streamlit.app/)
+
 ---
 
 * Gulf & Levant supply planning and shortage-risk decision-support repository for Professional Makeup (`800` SKUs across `6` Gulf and Levant markets: `DXB_UAE`, `RUH_KSA`, `KWI_KWT`, `DOH_QAT`, `BEY_LBN`, and `AMM_JOR`, totaling `4,800` SKU-market pairs).
