@@ -1,0 +1,95 @@
+project:
+  name: "NYX Regional Replenishment & Shortage-Risk Cockpit"
+  currency: "AED"
+  random_seed: 42
+  history_weeks: 156          # 3 full years of weekly demand
+  projection_horizon_weeks: 8 # 4-to-8 week forward shortage window
+
+markets:
+  - market_id: "DXB_UAE"
+    market_name: "UAE (Dubai Hub)"
+    region: "Gulf"
+    demand_weight: 0.34
+    base_lead_time_weeks: 3.0
+    lead_time_std_weeks: 0.6
+    target_fill_rate: 0.985
+  - market_id: "RUH_KSA"
+    market_name: "Saudi Arabia"
+    region: "Gulf"
+    demand_weight: 0.28
+    base_lead_time_weeks: 4.0
+    lead_time_std_weeks: 0.9
+    target_fill_rate: 0.980
+  - market_id: "KWI_KWT"
+    market_name: "Kuwait"
+    region: "Gulf"
+    demand_weight: 0.12
+    base_lead_time_weeks: 4.0
+    lead_time_std_weeks: 0.8
+    target_fill_rate: 0.975
+  - market_id: "DOH_QAT"
+    market_name: "Qatar"
+    region: "Gulf"
+    demand_weight: 0.10
+    base_lead_time_weeks: 4.0
+    lead_time_std_weeks: 0.8
+    target_fill_rate: 0.975
+  - market_id: "BEY_LBN"
+    market_name: "Lebanon"
+    region: "Levant"
+    demand_weight: 0.08
+    base_lead_time_weeks: 5.5
+    lead_time_std_weeks: 1.4
+    target_fill_rate: 0.960
+  - market_id: "AMM_JOR"
+    market_name: "Jordan"
+    region: "Levant"
+    demand_weight: 0.08
+    base_lead_time_weeks: 5.0
+    lead_time_std_weeks: 1.2
+    target_fill_rate: 0.965
+
+catalog:
+  total_skus: 800
+  categories:
+    Lip:
+      share: 0.42     # ~336 SKUs (Butter Gloss, Fat Oil, Lip Lingerie shades)
+      unit_price_aed_range: [38.0, 58.0]
+      unit_cogs_ratio: 0.32
+    Eye:
+      share: 0.30     # ~240 SKUs (Epic Ink Liner, Brow Glue, Ultimate Shadow)
+      unit_price_aed_range: [42.0, 85.0]
+      unit_cogs_ratio: 0.30
+    Face:
+      share: 0.28     # ~224 SKUs (Can't Stop Won't Stop Foundation, Bare With Me)
+      unit_price_aed_range: [55.0, 98.0]
+      unit_cogs_ratio: 0.34
+
+abc_policy:
+  A:
+    revenue_cutoff: 0.80
+    service_level_target: 0.985
+    z_score: 2.17
+  B:
+    revenue_cutoff: 0.95
+    service_level_target: 0.965
+    z_score: 1.81
+  C:
+    revenue_cutoff: 1.00
+    service_level_target: 0.930
+    z_score: 1.48
+
+naive_benchmark:
+  fixed_buffer_weeks: 2.0  # Flat 2-week buffer applied to all SKUs for baseline comparison
+
+seasonality_and_events:
+  ramadan_eid_weeks: [10, 11, 12, 13, 14, 15]
+  ramadan_eid_uplift: 1.45
+  back_to_school_weeks: [34, 35, 36]
+  back_to_school_uplift: 1.20
+  white_friday_weeks: [47, 48]
+  white_friday_uplift: 1.65
+  promo_probability_per_week: 0.08
+  promo_uplift_range: [1.35, 2.40]
+  disruption_probability_per_week: 0.03
+  disruption_lead_time_multiplier: 1.75
