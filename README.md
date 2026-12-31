@@ -1,10 +1,12 @@
-# NYX Regional Replenishment & Shortage-Risk Cockpit
+# Regional Replenishment & Shortage-Risk Cockpit
+---
 
-* Gulf & Levant supply planning and shortage-risk decision-support repository for L’Oréal’s NYX Professional Makeup (`800` SKUs across `6` Gulf and Levant markets: `DXB_UAE`, `RUH_KSA`, `KWI_KWT`, `DOH_QAT`, `BEY_LBN`, and `AMM_JOR`, totaling `4,800` SKU-market pairs).
+* Gulf & Levant supply planning and shortage-risk decision-support repository for Professional Makeup (`800` SKUs across `6` Gulf and Levant markets: `DXB_UAE`, `RUH_KSA`, `KWI_KWT`, `DOH_QAT`, `BEY_LBN`, and `AMM_JOR`, totaling `4,800` SKU-market pairs).
 
 * Combines 156-week historical demand/fulfillment modeling, exponential smoothing backtesting, ABC-segmented safety stock benchmarking, 4-to-8 week stock roll-forward projections, a Streamlit control tower, and automated Markdown Weekly Planner Briefs.
 
 ## Problem
+---
 
 * Regional replenishment teams face fragmented visibility into incoming PO delays, seasonal demand spikes (Ramadan & Eid, Back-to-School, White Friday), and hero-shade stockout exposure across Gulf and Levant distribution nodes.
 
@@ -13,6 +15,7 @@
 * In the unmitigated 8-week baseline (`Weeks 157–164`), `4,794` of `4,800` SKU-market pairs (`99.9%`) project zero-stock events with `AED 122,455,845.07` in lost-sales exposure and `1,998,586` recommended order units (`AED 40,540,626.33` COGS).
 
 ## Solution
+---
 
 * **Data & QA (`src/data_generator.py`, Notebook 01):** Generates `800` SKUs, `748,800` weekly demand/fulfillment rows, `4,800` inventory snapshots, and `8,898` multi-wave open POs with distressed, tight, and healthy replenishment regimes.
 
@@ -25,6 +28,7 @@
 * **Interactive Cockpit (`app/streamlit_app.py`, `app/components/`):** Provides scope filters, KPI cards, ranked shortage-risk triage tables, Plotly trajectory charts, schema-resilient forecast accuracy views, what-if levers, CSV order exports, and live brief generation.
 
 ## Tech Stack
+---
 
 * **Languages & Data:** Python, SQL, Parquet, YAML, Markdown
 * **Analytics & Modeling:** pandas, NumPy, PyYAML, PyArrow
@@ -32,6 +36,7 @@
 * **Testing & Tooling:** pytest, Windows Command Prompt (`cmd`), Git
 
 ## Recommendations
+---
 
 * **Default to the 4-Week Freeze Window for Daily Triage:** Use `horizon_weeks=4` (`1,925` stockout-risk pairs, `2,032` below safety stock, `843` healthy, `AED 22.90M` exposure) for immediate PO pull-forwards and air-freight splits, while retaining 8-week runs for upstream plant slot reservations.
 
@@ -39,4 +44,5 @@
 
 * **Recalibrate Wave-2/3 PO Cadence & Bias Controls:** Add a week-8 replenishment wave in synthetic/planning baselines to prevent end-of-horizon cliff effects, and review the `-0.1365` exponential smoothing under-forecast bias ahead of White Friday and Ramadan promotions.
 
+---
 ## Developed by Aklilu Abera | Supply Planner | Supply Chain Data Analyst*
